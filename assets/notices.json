@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার সময়সূচি প্রকাশিত",
+      "body_en": "Final exams begin on Sunday in room 203.",
+      "body_bn": "রবিবার ২০৩ নম্বর কক্ষে চূড়ান্ত পরীক্ষা শুরু হবে।",
+      "published_at": "06:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস",
+      "body_en": "Join the science class at 7 PM today.",
+      "body_bn": "আজ সন্ধ্যা ৭টায় বিজ্ঞান ক্লাসে যোগ দাও।",
+      "published_at": "07:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library hours",
+      "title_bn": "গ্রন্থাগারের সময়সূচি",
+      "body_en": "The library is open until 6 PM this week.",
+      "body_bn": "এই সপ্তাহে সন্ধ্যা ৬টা পর্যন্ত গ্রন্থাগার খোলা থাকবে।",
+      "published_at": "08:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Quiz results",
+      "title_bn": "কুইজের ফলাফল",
+      "body_en": "Collect your results from your teacher.",
+      "body_bn": "শিক্ষকের কাছ থেকে ফলাফল সংগ্রহ করো।",
+      "published_at": "09:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "English homework",
+      "title_bn": "ইংরেজি বাড়ির কাজ",
+      "body_en": "Read chapter three before the next class.",
+      "body_bn": "পরের ক্লাসের আগে তৃতীয় অধ্যায় পড়ে এসো।",
+      "published_at": "10:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Science fair",
+      "title_bn": "বিজ্ঞান মেলা",
+      "body_en": "Register your project by Thursday.",
+      "body_bn": "বৃহস্পতিবারের মধ্যে প্রকল্প নিবন্ধন করো।",
+      "published_at": "11:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Admit cards",
+      "title_bn": "প্রবেশপত্র",
+      "body_en": "Bring your student ID to collect your admit card.",
+      "body_bn": "প্রবেশপত্র নিতে শিক্ষার্থী পরিচয়পত্র নিয়ে এসো।",
+      "published_at": "12:30:00",
+      "is_read": true
+    }
+  ]
+}
