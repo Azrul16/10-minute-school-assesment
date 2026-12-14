@@ -1,20 +1,19 @@
 # Notice 101
 
-A bilingual, single-screen school notice board. The first branch, `step-1-foundation`, contains the data layer, generated domain models, state controller, tests and a basic reader. **Use `step-2-notice-board` for the complete app.** It includes the first branch's history.
+Notice 101 is a single-screen Flutter app for school notices in English and Bangla. Students can filter notices, read them in place and keep their read status across restarts.
 
 ## Run on Android
 
 Built with Flutter 3.50.1 stable and Dart 3.14.0. Start an Android emulator or connect a phone, then run from the repository root.
 
 ```sh
-git switch step-2-notice-board
 flutter pub get
-flutter analyze
-flutter test
 flutter run
 ```
 
-Generated Dart files are committed. After changing annotated models or providers run `dart run build_runner build`. Use `dart format lib test` before committing.
+## Development
+
+Run `flutter analyze` and `flutter test` to check the project. Generated Dart files are committed. After changing annotated models or providers run `dart run build_runner build`. Use `dart format lib test` before committing.
 
 ## Try it
 
@@ -50,3 +49,7 @@ Captured on one Pixel 4 XL Android emulator at 720 × 1520.
 | ![Skeletons](docs/screenshots/loading.png) | ![No notices](docs/screenshots/empty.png) | ![Offline](docs/screenshots/error.png) |
 | Unread | Caught up | Bangla in dark mode |
 | ![Unread](docs/screenshots/unread.png) | ![Caught up](docs/screenshots/caught.png) | ![Bangla](docs/screenshots/bangla.png) |
+
+## AI usage
+
+I used Codex to implement the app from the assessment brief, review the code, run tests, capture the Android walkthrough and prepare the repository. The [prompt log](prompts.md) lists my requests in order, edited for clarity.
