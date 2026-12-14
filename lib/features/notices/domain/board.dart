@@ -8,9 +8,9 @@ NoticeRepository repository(Ref ref) => throw UnimplementedError();
 
 @Riverpod(keepAlive: true)
 class Board extends _$Board {
-  final _pending = <String>{};
-  Future<void> _tail = Future.value();
-  bool get busy => _pending.isNotEmpty;
+  final _pendingIds = <String>{};
+  Future<void> _lastWrite = Future.value();
+  bool get busy => _pendingIds.isNotEmpty;
 
   @override
   Future<List<Notice>> build() => ref.watch(repositoryProvider).fetch();
@@ -21,27 +21,27 @@ class Board extends _$Board {
     state = await AsyncValue.guard(() => ref.read(repositoryProvider).fetch());
   }
 
-  Future<bool> mark([String? id]) async {
+  Future<bool> markRead([String? id]) async {
     final rows = state.asData?.value;
     if (rows == null || (id == null && busy)) return true;
     final ids = {
-      for (final n in rows)
-        if (!n.read && (id == null || id == n.id)) n.id,
+      for (final notice in rows)
+        if (!notice.read && (id == null || id == notice.id)) notice.id,
     };
     if (ids.isEmpty) return true;
-    _pending.addAll(ids);
+    _pendingIds.addAll(ids);
     void update(bool read) {
       state = AsyncData([
-        for (final n in state.requireValue)
-          if (ids.contains(n.id)) n.copyWith(read: read) else n,
+        for (final notice in state.requireValue)
+          if (ids.contains(notice.id)) notice.copyWith(read: read) else notice,
       ]);
     }
 
     update(true);
     // Serialize persistence, but show each optimistic change immediately.
-    final repo = ref.read(repositoryProvider);
-    final save = _tail.then((_) => repo.markRead(id));
-    _tail = save.catchError((Object _) {});
+    final repository = ref.read(repositoryProvider);
+    final save = _lastWrite.then((_) => repository.markRead(id));
+    _lastWrite = save.catchError((Object _) {});
     try {
       await save;
       return true;
@@ -49,7 +49,7 @@ class Board extends _$Board {
       if (ref.mounted) update(false);
       return false;
     } finally {
-      _pending.removeAll(ids);
+      _pendingIds.removeAll(ids);
       if (ref.mounted && !busy) state = AsyncData([...state.requireValue]);
     }
   }

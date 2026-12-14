@@ -11,6 +11,7 @@ class MockApi extends Interceptor {
   bool failLoad = false, failSave = false, empty = false;
   final _prefs = SharedPreferencesAsync();
   List<Map<String, dynamic>>? _rows;
+
   Future<List<Map<String, dynamic>>> _seed() async {
     final json = jsonDecode(await rootBundle.loadString('assets/notices.json'));
     final rows = (json['notices'] as List).cast<Map<String, dynamic>>();
@@ -42,47 +43,55 @@ class MockApi extends Interceptor {
         throw StateError('Offline');
       }
       final rows = _rows ??= await _seed();
-      final parts = options.uri.pathSegments;
-      Map<String, dynamic> response;
-      if (load && options.path == '/notices') {
-        final unread = options.queryParameters['filter'] == 'unread';
-        response = {
-          'server_time': DateTime.now().toUtc().toIso8601String(),
-          'notices': [
-            for (final r in rows)
-              if (!empty && (!unread || !r['is_read'])) Map.of(r),
-          ],
-        };
-      } else if (options.method == 'POST' &&
-          (options.path == '/notices/read-all' ||
-              (parts.length == 3 &&
-                  parts.first == 'notices' &&
-                  parts.last == 'read'))) {
-        final all = parts.length == 2;
-        final targets = all
-            ? rows
-            : [rows.singleWhere((r) => r['id'] == parts[1])];
-        final changed = targets.where((r) => !r['is_read']).toList();
-        // Publish to memory only after the durable write succeeds.
-        await _prefs.setStringList('readIds', [
-          for (final r in rows)
-            if (r['is_read'] || changed.contains(r)) r['id'] as String,
-        ]);
-        for (final r in changed) {
-          r['is_read'] = true;
-        }
-        response = all
-            ? {'updated': changed.length}
-            : {'id': parts[1], 'is_read': true};
-      } else {
-        throw UnsupportedError(options.path);
-      }
+      final response = switch ((options.method, options.uri.pathSegments)) {
+        ('GET', ['notices']) => _list(
+          rows,
+          unreadOnly: options.queryParameters['filter'] == 'unread',
+        ),
+        ('POST', ['notices', 'read-all']) => await _save(rows),
+        ('POST', ['notices', final id, 'read']) => await _save(rows, id),
+        _ => throw UnsupportedError(options.path),
+      };
       handler.resolve(
         Response(requestOptions: options, statusCode: 200, data: response),
       );
     } catch (e) {
       handler.reject(DioException(requestOptions: options, error: e));
     }
+  }
+
+  Map<String, dynamic> _list(
+    List<Map<String, dynamic>> rows, {
+    required bool unreadOnly,
+  }) => {
+    'server_time': DateTime.now().toUtc().toIso8601String(),
+    'notices': [
+      for (final row in rows)
+        if (!empty && (!unreadOnly || row['is_read'] == false)) Map.of(row),
+    ],
+  };
+
+  Future<Map<String, dynamic>> _save(
+    List<Map<String, dynamic>> rows, [
+    String? id,
+  ]) async {
+    final targets = id == null
+        ? rows
+        : [rows.singleWhere((row) => row['id'] == id)];
+    final changed = targets.where((row) => row['is_read'] == false).toSet();
+
+    // A failed write must leave the next GET unchanged.
+    await _prefs.setStringList('readIds', [
+      for (final row in rows)
+        if (row['is_read'] == true || changed.contains(row))
+          row['id'] as String,
+    ]);
+    for (final row in changed) {
+      row['is_read'] = true;
+    }
+    return id == null
+        ? {'updated': changed.length}
+        : {'id': id, 'is_read': true};
   }
 }
 
@@ -91,11 +100,12 @@ class DioNotices implements NoticeRepository {
     _client.interceptors.add(api);
   }
   final _client = Dio();
+
   @override
   Future<List<Notice>> fetch({bool unreadOnly = false}) async {
     final response = await _client.get(
       '/notices',
-      queryParameters: ifUnread(unreadOnly),
+      queryParameters: {if (unreadOnly) 'filter': 'unread'},
     );
     return [
       for (final row in response.data['notices'])
@@ -112,8 +122,6 @@ class DioNotices implements NoticeRepository {
     ];
   }
 
-  Map<String, String> ifUnread(bool enabled) =>
-      enabled ? {'filter': 'unread'} : {};
   @override
   Future<void> markRead(String? id) async {
     await _client.post(id == null ? '/notices/read-all' : '/notices/$id/read');

@@ -47,9 +47,9 @@ void main() {
   test(
     'duplicate taps coalesce and a failed save preserves other edits',
     () async {
-      final a = board.mark('a');
-      board.mark('a');
-      final b = board.mark('b');
+      final a = board.markRead('a');
+      board.markRead('a');
+      final b = board.markRead('b');
       expect(flags(), [true, true, true]);
       expect(await a, false);
       expect(await b, true);
@@ -58,11 +58,11 @@ void main() {
     },
   );
   test('bulk failure restores the exact snapshot and retry succeeds', () async {
-    final save = board.mark();
+    final save = board.markRead();
     expect(flags(), [true, true, true]);
     expect(await save, false);
     expect(flags(), [false, false, true]);
-    expect(await board.mark(), true);
+    expect(await board.markRead(), true);
     expect(flags(), [true, true, true]);
   });
 }

@@ -17,26 +17,18 @@ class NoticeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final n = notice;
-    final bn = context.locale.languageCode == 'bn';
+    final isBangla = context.locale.languageCode == 'bn';
     final theme = Theme.of(context);
-    final c = theme.colorScheme;
-    final icon = switch (n.category) {
-      'classes' => Icons.videocam_outlined,
-      'exams' => Icons.assignment_outlined,
-      _ => Icons.campaign_outlined,
-    };
-    final time = TimeOfDay(
-      hour: int.parse(n.time.substring(0, 2)),
-      minute: int.parse(n.time.substring(3, 5)),
-    ).format(context);
+    final colors = theme.colorScheme;
     final radius = BorderRadius.circular(Space.lg);
     return Semantics(
       expanded: open,
       child: Material(
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(color: open ? c.primary : c.outlineVariant),
+          side: BorderSide(
+            color: open ? colors.primary : colors.outlineVariant,
+          ),
         ),
         child: InkWell(
           borderRadius: radius,
@@ -49,68 +41,11 @@ class NoticeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: Space.icon,
-                        height: Space.icon,
-                        decoration: BoxDecoration(
-                          color: n.read
-                              ? c.surfaceContainerLow
-                              : c.primaryContainer,
-                          borderRadius: BorderRadius.circular(Space.md),
-                        ),
-                        child: Icon(
-                          icon,
-                          color: n.read ? c.onSurfaceVariant : c.primary,
-                        ),
-                      ),
-                      const SizedBox(width: Space.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              bn ? n.titleBn : n.titleEn,
-                              style: theme.textTheme.titleMedium!.copyWith(
-                                fontWeight: n.read
-                                    ? FontWeight.w500
-                                    : FontWeight.w700,
-                                color: n.read && !open
-                                    ? c.onSurfaceVariant
-                                    : c.onSurface,
-                              ),
-                            ),
-                            const SizedBox(height: Space.xs),
-                            Text(
-                              '$time  ·  ${context.tr(n.category)}',
-                              style: theme.textTheme.bodySmall!.copyWith(
-                                color: c.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: Space.sm),
-                      if (!n.read)
-                        Text(
-                          context.tr('new'),
-                          style: theme.textTheme.labelMedium!.copyWith(
-                            color: c.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      else
-                        Icon(
-                          open ? Icons.expand_less : Icons.expand_more,
-                          color: c.onSurfaceVariant,
-                        ),
-                    ],
-                  ),
+                  _header(context, isBangla),
                   if (open) ...[
                     const Divider(height: Space.xl),
                     Text(
-                      bn ? n.bodyBn : n.bodyEn,
+                      isBangla ? notice.bodyBn : notice.bodyEn,
                       style: theme.textTheme.bodyLarge,
                     ),
                   ],
@@ -120,6 +55,76 @@ class NoticeCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _header(BuildContext context, bool isBangla) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final icon = switch (notice.category) {
+      'classes' => Icons.videocam_outlined,
+      'exams' => Icons.assignment_outlined,
+      _ => Icons.campaign_outlined,
+    };
+    final time = TimeOfDay(
+      hour: int.parse(notice.time.substring(0, 2)),
+      minute: int.parse(notice.time.substring(3, 5)),
+    ).format(context);
+    return Row(
+      children: [
+        Container(
+          width: Space.icon,
+          height: Space.icon,
+          decoration: BoxDecoration(
+            color: notice.read
+                ? colors.surfaceContainerLow
+                : colors.primaryContainer,
+            borderRadius: BorderRadius.circular(Space.md),
+          ),
+          child: Icon(
+            icon,
+            color: notice.read ? colors.onSurfaceVariant : colors.primary,
+          ),
+        ),
+        const SizedBox(width: Space.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isBangla ? notice.titleBn : notice.titleEn,
+                style: theme.textTheme.titleMedium!.copyWith(
+                  fontWeight: notice.read ? FontWeight.w500 : FontWeight.w700,
+                  color: notice.read && !open
+                      ? colors.onSurfaceVariant
+                      : colors.onSurface,
+                ),
+              ),
+              const SizedBox(height: Space.xs),
+              Text(
+                '$time  ·  ${context.tr(notice.category)}',
+                style: theme.textTheme.bodySmall!.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: Space.sm),
+        if (!notice.read)
+          Text(
+            context.tr('new'),
+            style: theme.textTheme.labelMedium!.copyWith(
+              color: colors.primary,
+              fontWeight: FontWeight.bold,
+            ),
+          )
+        else
+          Icon(
+            open ? Icons.expand_less : Icons.expand_more,
+            color: colors.onSurfaceVariant,
+          ),
+      ],
     );
   }
 }
